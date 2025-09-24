@@ -1,0 +1,48 @@
+-- Creación de la tabla Estudiante
+CREATE TABLE Estudiante (
+    idEst INT PRIMARY KEY,           
+    nombre VARCHAR(100) NOT NULL,   
+    carrera VARCHAR(100) NOT NULL   
+);
+
+-- Creación de la tabla Libro
+CREATE TABLE Libro (
+    idLibro INT PRIMARY KEY,        
+    título VARCHAR(255) NOT NULL,   
+    autor VARCHAR(100) NOT NULL,     
+    año INT CHECK (año > 1800),    
+    editorial VARCHAR(100) NOT NULL 
+);
+
+-- Creación de la tabla Prestamo
+CREATE TABLE Prestamo (
+    idEst INT,                     
+    idLibro INT,                     
+    fechaPréstamo DATE NOT NULL,    
+    fechaDevolución DATE,            
+    PRIMARY KEY (idEst, idLibro, fechaPréstamo),  
+    FOREIGN KEY (idEst) REFERENCES Estudiante(idEst),  
+    FOREIGN KEY (idLibro) REFERENCES Libro(idLibro)   
+);
+
+
+INSERT INTO Libro (idLibro, título, autor, año, editorial) VALUES
+(101, 'Introducción a la Ingeniería', 'Pedro García', 2015, 'McGraw Hill'),
+(102, 'Fundamentos de Derecho', 'Laura Martínez', 2018, 'Editorial Porrúa'),
+(103, 'Anatomía Humana', 'Jorge Ramírez', 2020, 'Elsevier'),
+(104, 'Contabilidad Financiera', 'Roberto Sánchez', 2019, 'Pearson'),
+(105, 'Diseño Arquitectónico', 'Sofía Hernández', 2017, 'Wiley');
+
+INSERT INTO Prestamo (idEst, idLibro, fechaPréstamo, fechaDevolución) VALUES
+(1, 101, '2023-01-10', '2023-01-20'),
+(2, 102, '2023-02-15', '2023-02-25'),
+(3, 103, '2023-03-01', '2023-03-10'),
+(4, 104, '2023-04-05', '2023-04-15'),
+(5, 105, '2023-05-01', '2023-05-10');
+
+INSERT INTO Prestamo (idEst, idLibro, fechaPréstamo, fechaDevolución) VALUES
+(1, 101, '2023-01-10', '2023-01-20'),
+(2, 102, '2023-02-15', '2023-02-25'),
+(3, 103, '2023-03-01', '2023-03-10'),
+(4, 104, '2023-04-05', '2023-04-15'),
+(5, 105, '2023-05-01', '2023-05-10');
